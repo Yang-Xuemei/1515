@@ -1,13 +1,37 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>企业订餐系统</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<html lang="zh-CN" data-node-id="8b691318-8738-11f1-8c0f-c2e530dc194e">
+<head data-node-id="8b69137c-8738-11f1-8c0f-c2e530dc194e">
+<meta charset="utf-8" data-node-id="8b69108e-8738-11f1-8c0f-c2e530dc194e"/>
+<link href="/vite.svg" rel="icon" type="image/svg+xml" data-node-id="8b690ea4-8738-11f1-8c0f-c2e530dc194e"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport" data-node-id="8b691138-8738-11f1-8c0f-c2e530dc194e"/>
+<title data-node-id="8b6911c4-8738-11f1-8c0f-c2e530dc194e">企业订餐系统</title>
+
+<!-- 引入对话气泡工具 -->
+<script src="https://pre-autoagent.pre-opt.aliyun.com/bubble-popup.min.js" data-node-id="8b691232-8738-11f1-8c0f-c2e530dc194e"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#B13BFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="企业订餐">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+</head>
+<body data-node-id="8b6913ea-8738-11f1-8c0f-c2e530dc194e">
+<div id="root" data-node-id="8b6912aa-8738-11f1-8c0f-c2e530dc194e"></div>
+<script src="/src/main.tsx" type="module" data-node-id="8b691458-8738-11f1-8c0f-c2e530dc194e"></script>
+    <script>
+        // PWA Service Worker 注册 - 由 setup_pwa.py 自动生成
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then((reg) => {
+                    console.log('[PWA] Service Worker 已注册, scope:', reg.scope);
+                    return navigator.serviceWorker.ready;
+                })
+                .then(() => console.log('[PWA] Service Worker 已激活并接管页面'))
+                .catch((err) => console.warn('[PWA] Service Worker 注册失败:', err));
+        } else {
+            console.warn('[PWA] 当前环境不支持 Service Worker（需要 HTTPS 或 localhost）');
+        }
+    </script>
+</body>
 </html>

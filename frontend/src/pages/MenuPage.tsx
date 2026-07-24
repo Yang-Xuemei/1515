@@ -13,20 +13,27 @@ import {
   Coffee,
   Salad,
   Utensils,
-  AlertCircle,
   Check,
+  Sparkles,
+  Heart,
 } from 'lucide-react';
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  '套餐': <Utensils className="w-4 h-4" />,
-  '单品': <Salad className="w-4 h-4" />,
-  '饮品': <Coffee className="w-4 h-4" />,
+  '套餐': <Utensils className="w-3.5 h-3.5"  data-node-id="8b7cd952-8738-11f1-8c0f-c2e530dc194e"/>,
+  '单品': <Salad className="w-3.5 h-3.5"  data-node-id="8b7cdb78-8738-11f1-8c0f-c2e530dc194e"/>,
+  '饮品': <Coffee className="w-3.5 h-3.5"  data-node-id="8b7cda42-8738-11f1-8c0f-c2e530dc194e"/>,
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  '套餐': 'bg-orange-50 text-orange-700 border-orange-200',
-  '单品': 'bg-green-50 text-green-700 border-green-200',
-  '饮品': 'bg-blue-50 text-blue-700 border-blue-200',
+const CATEGORY_GRADIENT: Record<string, string> = {
+  '套餐': 'from-primary-400 to-primary-500 text-white',
+  '单品': 'from-secondary-400 to-secondary-500 text-white',
+  '饮品': 'from-accent-400 to-accent-500 text-white',
+};
+
+const CATEGORY_BG: Record<string, string> = {
+  '套餐': 'bg-primary-50 text-primary-600 border-primary-200',
+  '单品': 'bg-secondary-50 text-secondary-600 border-secondary-200',
+  '饮品': 'bg-accent-50 text-accent-500 border-accent-200',
 };
 
 export default function MenuPage() {
@@ -57,9 +64,7 @@ export default function MenuPage() {
     }
   };
 
-  useEffect(() => {
-    loadData();
-  }, [date]);
+  useEffect(() => { loadData(); }, [date]);
 
   const addToCart = (dish: Dish) => {
     setCart((prev) => {
@@ -114,25 +119,28 @@ export default function MenuPage() {
 
   if (loading) {
     return (
-      <div className="text-center py-20">
-        <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-        <div className="text-sm text-gray-500">加载中...</div>
+      <div className="text-center py-20" data-node-id="8b7c8b6e-8738-11f1-8c0f-c2e530dc194e">
+        <div className="relative w-16 h-16 mx-auto mb-4" data-node-id="8b7c97e4-8738-11f1-8c0f-c2e530dc194e">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary-300 to-accent-300 opacity-30 animate-pulse"  data-node-id="8b7caca2-8738-11f1-8c0f-c2e530dc194e"/>
+          <div className="absolute inset-0 flex items-center justify-center text-3xl animate-bounce-soft" data-node-id="8b7cb2e2-8738-11f1-8c0f-c2e530dc194e">🍱</div>
+        </div>
+        <div className="text-sm font-semibold text-ink-300" data-node-id="8b7c9c62-8738-11f1-8c0f-c2e530dc194e">正在准备今日菜单...</div>
       </div>
     );
   }
 
   if (submitSuccess) {
     return (
-      <div className="text-center py-20">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
-          <Check className="w-8 h-8 text-green-600" />
+      <div className="text-center py-20 animate-pop" data-node-id="8b7cad2e-8738-11f1-8c0f-c2e530dc194e">
+        <div className="inline-flex items-center justify-center w-24 h-24 rounded-[40px] bg-gradient-to-br from-success to-emerald-500 mb-5 shadow-pop animate-bounce-soft" data-node-id="8b7cadc4-8738-11f1-8c0f-c2e530dc194e">
+          <Check className="w-12 h-12 text-white"  data-node-id="8b7cb774-8738-11f1-8c0f-c2e530dc194e"/>
         </div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-2">预订成功</h2>
-        <p className="text-sm text-gray-500 mb-6">您的订单已提交，请等待管理员确认</p>
+        <h2 className="text-2xl font-black text-ink-500 mb-2" data-node-id="8b7cb364-8738-11f1-8c0f-c2e530dc194e">预订成功 ✨</h2>
+        <p className="text-sm text-ink-300 mb-6" data-node-id="8b7c9cf8-8738-11f1-8c0f-c2e530dc194e">您的订单已提交，等待管理员确认哦~</p>
         <button
           onClick={() => { setSubmitSuccess(false); loadData(); }}
-          className="px-6 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
-        >
+          className="anime-btn anime-btn-primary"
+         data-node-id="8b7c91e0-8738-11f1-8c0f-c2e530dc194e">
           查看我的订单
         </button>
       </div>
@@ -140,107 +148,120 @@ export default function MenuPage() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-1">今日点餐</h1>
-        <div className="flex items-center gap-3 text-sm text-gray-600 flex-wrap">
-          <span className="flex items-center gap-1">
-            <CalendarDays className="w-4 h-4" />
-            {date}
-          </span>
-          {timeWindow && (
-            <span className="flex items-center gap-1">
-              <Clock className="w-4 h-4" />
-              订餐时段：{timeWindow.window_start.slice(0, 5)} - {timeWindow.window_end.slice(0, 5)}
-            </span>
-          )}
-          <span className={`px-2 py-0.5 rounded text-xs font-medium ${inWindow ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-            {inWindow ? '可下单' : '非订餐时段'}
-          </span>
+    <div data-node-id="8b7cafb8-8738-11f1-8c0f-c2e530dc194e">
+      {/* 标题区 */}
+      <div className="mb-6 anime-card p-5 bg-gradient-to-br from-primary-50 via-cream-50 to-accent-50" data-node-id="8b7c928a-8738-11f1-8c0f-c2e530dc194e">
+        <div className="flex items-start justify-between gap-3" data-node-id="8b7cb4a4-8738-11f1-8c0f-c2e530dc194e">
+          <div data-node-id="8b7c9884-8738-11f1-8c0f-c2e530dc194e">
+            <h1 className="text-2xl font-black gradient-text-primary mb-1 flex items-center gap-2" data-node-id="8b7ca43c-8738-11f1-8c0f-c2e530dc194e">
+              <Heart className="w-6 h-6 text-accent-400" fill="currentColor"  data-node-id="8b7c9910-8738-11f1-8c0f-c2e530dc194e"/>
+              今日点餐
+            </h1>
+            <div className="flex items-center gap-3 text-sm text-ink-300 flex-wrap mt-2" data-node-id="8b7ca5ea-8738-11f1-8c0f-c2e530dc194e">
+              <span className="flex items-center gap-1 font-semibold" data-node-id="8b7cb058-8738-11f1-8c0f-c2e530dc194e">
+                <CalendarDays className="w-4 h-4 text-primary-500"  data-node-id="8b7c8ca4-8738-11f1-8c0f-c2e530dc194e"/>
+                {date}
+              </span>
+              {timeWindow && (
+                <span className="flex items-center gap-1 font-semibold" data-node-id="8b7cb116-8738-11f1-8c0f-c2e530dc194e">
+                  <Clock className="w-4 h-4 text-secondary-500"  data-node-id="8b7c9992-8738-11f1-8c0f-c2e530dc194e"/>
+                  {timeWindow.window_start.slice(0, 5)} - {timeWindow.window_end.slice(0, 5)}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className={`px-3 py-1.5 rounded-full text-xs font-bold anime-badge ${inWindow ? 'bg-success/15 text-emerald-700 border border-success/30' : 'bg-ink-50 text-ink-300 border border-ink-100'}`} data-node-id="8b7c9dac-8738-11f1-8c0f-c2e530dc194e">
+            {inWindow ? '🟢 可下单' : '⏸️ 非订餐时段'}
+          </div>
         </div>
       </div>
 
       {!menu || !menu.published ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
-          <div className="text-4xl mb-3">📋</div>
-          <p className="text-gray-500">今日菜单尚未发布</p>
+        <div className="text-center py-16 anime-card" data-node-id="8b7c8e20-8738-11f1-8c0f-c2e530dc194e">
+          <div className="text-5xl mb-3 animate-bounce-soft" data-node-id="8b7c9a1e-8738-11f1-8c0f-c2e530dc194e">📋</div>
+          <p className="font-bold text-ink-400" data-node-id="8b7c9e4c-8738-11f1-8c0f-c2e530dc194e">今日菜单尚未发布</p>
+          <p className="text-sm text-ink-300 mt-1" data-node-id="8b7ca66c-8738-11f1-8c0f-c2e530dc194e">稍后再来看看吧~</p>
         </div>
       ) : availableDishes.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
-          <div className="text-4xl mb-3">🍽️</div>
-          <p className="text-gray-500">今日菜单暂无可用菜品</p>
+        <div className="text-center py-16 anime-card" data-node-id="8b7c9aaa-8738-11f1-8c0f-c2e530dc194e">
+          <div className="text-5xl mb-3 animate-bounce-soft" data-node-id="8b7c8ed4-8738-11f1-8c0f-c2e530dc194e">🍽️</div>
+          <p className="font-bold text-ink-400" data-node-id="8b7c9316-8738-11f1-8c0f-c2e530dc194e">今日菜单暂无可用菜品</p>
         </div>
       ) : (
         <>
           {/* 分类筛选 */}
-          <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+          <div className="flex gap-2 mb-4 overflow-x-auto pb-2 anime-scrollbar" data-node-id="8b7c93de-8738-11f1-8c0f-c2e530dc194e">
             {['全部', '套餐', '单品', '饮品'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilterCategory(cat)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
                   filterCategory === cat
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                    ? 'bg-gradient-to-br from-primary-400 to-primary-500 text-white shadow-pop'
+                    : 'bg-white border-2 border-cream-300 text-ink-400 hover:border-primary-300 hover:text-primary-600'
                 }`}
-              >
+               data-node-id="8b7c8f7e-8738-11f1-8c0f-c2e530dc194e">
                 {cat !== '全部' && CATEGORY_ICONS[cat]}
                 {cat}
               </button>
             ))}
           </div>
 
-          {/* 菜品列表 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* 菜品网格 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-node-id="8b7c9f32-8738-11f1-8c0f-c2e530dc194e">
             {filteredDishes.map((dish) => {
               const inCart = cart.find((i) => i.dish_id === dish.id);
               return (
                 <div
                   key={dish.id}
-                  className="bg-white rounded-2xl border border-gray-200 p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-gray-900 truncate">{dish.name}</h3>
-                        <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium border ${CATEGORY_COLORS[dish.category]}`}>
-                          {CATEGORY_ICONS[dish.category]}
-                          {dish.category}
-                        </span>
-                      </div>
-                      {dish.description && (
-                        <p className="text-xs text-gray-500 line-clamp-2">{dish.description}</p>
-                      )}
-                    </div>
-                    <div className="text-right flex-shrink-0">
-                      <div className="text-lg font-bold text-red-600">¥{dish.price.toFixed(2)}</div>
-                      <div className="text-xs text-gray-400">/ {dish.unit}</div>
+                  className="anime-card anime-card-hover p-4 animate-pop relative overflow-hidden"
+                 data-node-id="8b7cb24c-8738-11f1-8c0f-c2e530dc194e">
+                  {/* 分类徽章 */}
+                  <div className="absolute top-3 right-3" data-node-id="8b7ca6f8-8738-11f1-8c0f-c2e530dc194e">
+                    <span className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-bold bg-gradient-to-br ${CATEGORY_GRADIENT[dish.category]} shadow-pop`} data-node-id="8b7ca77a-8738-11f1-8c0f-c2e530dc194e">
+                      {CATEGORY_ICONS[dish.category]}
+                      {dish.category}
+                    </span>
+                  </div>
+
+                  <div className="pr-20 mb-2" data-node-id="8b7c9b4a-8738-11f1-8c0f-c2e530dc194e">
+                    <h3 className="font-bold text-ink-500 text-lg leading-tight" data-node-id="8b7c9bd6-8738-11f1-8c0f-c2e530dc194e">{dish.name}</h3>
+                    {dish.description && (
+                      <p className="text-xs text-ink-300 line-clamp-2 mt-1" data-node-id="8b7cb8fa-8738-11f1-8c0f-c2e530dc194e">{dish.description}</p>
+                    )}
+                  </div>
+
+                  <div className="flex items-end justify-between mb-3" data-node-id="8b7c9fbe-8738-11f1-8c0f-c2e530dc194e">
+                    <div data-node-id="8b7caae0-8738-11f1-8c0f-c2e530dc194e">
+                      <span className="text-2xl font-black gradient-text-primary" data-node-id="8b7ca4be-8738-11f1-8c0f-c2e530dc194e">¥{dish.price.toFixed(2)}</span>
+                      <span className="text-xs text-ink-300 ml-1" data-node-id="8b7ca7fc-8738-11f1-8c0f-c2e530dc194e">/ {dish.unit}</span>
                     </div>
                   </div>
 
                   {inCart ? (
-                    <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
-                      <div className="text-sm text-gray-600">
-                        已选 <span className="font-semibold text-blue-600">{inCart.quantity}</span>
+                    <div className="flex items-center justify-between pt-3 border-t-2 border-dashed border-cream-300" data-node-id="8b7c9028-8738-11f1-8c0f-c2e530dc194e">
+                      <div className="text-sm" data-node-id="8b7c973a-8738-11f1-8c0f-c2e530dc194e">
+                        <span className="text-ink-300" data-node-id="8b7c962c-8738-11f1-8c0f-c2e530dc194e">已选 </span>
+                        <span className="font-black text-primary-600 text-lg" data-node-id="8b7cb53a-8738-11f1-8c0f-c2e530dc194e">{inCart.quantity}</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5" data-node-id="8b7ca054-8738-11f1-8c0f-c2e530dc194e">
                         <button
                           onClick={() => updateQuantity(dish.id, -1)}
-                          className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
+                          className="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center transition-all active:scale-90"
+                         data-node-id="8b7ca9be-8738-11f1-8c0f-c2e530dc194e">
+                          <Minus className="w-3.5 h-3.5 text-ink-400"  data-node-id="8b7c96ae-8738-11f1-8c0f-c2e530dc194e"/>
                         </button>
                         <button
                           onClick={() => updateQuantity(dish.id, 1)}
-                          className="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 flex items-center justify-center"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
+                          className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-400 to-primary-500 text-white flex items-center justify-center shadow-pop transition-all active:scale-90"
+                         data-node-id="8b7ca14e-8738-11f1-8c0f-c2e530dc194e">
+                          <Plus className="w-3.5 h-3.5"  data-node-id="8b7ca1f8-8738-11f1-8c0f-c2e530dc194e"/>
                         </button>
                         <button
                           onClick={() => removeFromCart(dish.id)}
-                          className="w-7 h-7 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          className="w-8 h-8 rounded-full bg-error/10 hover:bg-error/20 text-error flex items-center justify-center transition-all active:scale-90"
+                         data-node-id="8b7ca888-8738-11f1-8c0f-c2e530dc194e">
+                          <Trash2 className="w-3.5 h-3.5"  data-node-id="8b7cb6f2-8738-11f1-8c0f-c2e530dc194e"/>
                         </button>
                       </div>
                     </div>
@@ -248,8 +269,10 @@ export default function MenuPage() {
                     <button
                       onClick={() => addToCart(dish)}
                       disabled={!inWindow}
-                      className="mt-3 w-full py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
+                      className="anime-btn anime-btn-secondary w-full disabled:opacity-40 disabled:cursor-not-allowed"
+                      style={{ padding: '0.5rem' }}
+                     data-node-id="8b7c90c8-8738-11f1-8c0f-c2e530dc194e">
+                      <Plus className="w-4 h-4"  data-node-id="8b7cb878-8738-11f1-8c0f-c2e530dc194e"/>
                       加入餐车
                     </button>
                   )}
@@ -262,24 +285,27 @@ export default function MenuPage() {
 
       {/* 底部购物车栏 */}
       {cart.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 lg:left-64 bg-white border-t border-gray-200 shadow-lg z-20">
-          <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
-            <div className="relative flex-shrink-0">
-              <ShoppingCart className="w-6 h-6 text-blue-600" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
+        <div className="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-auto lg:right-8 lg:max-w-md z-20 animate-pop" data-node-id="8b7ca28e-8738-11f1-8c0f-c2e530dc194e">
+          <div className="anime-card p-3 flex items-center gap-3 border-2 border-primary-300 bg-gradient-to-br from-white to-primary-50 shadow-pop" data-node-id="8b7cab94-8738-11f1-8c0f-c2e530dc194e">
+            <div className="relative flex-shrink-0" data-node-id="8b7c9154-8738-11f1-8c0f-c2e530dc194e">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-400 to-accent-400 flex items-center justify-center shadow-pop" data-node-id="8b7ca55e-8738-11f1-8c0f-c2e530dc194e">
+                <ShoppingCart className="w-6 h-6 text-white"  data-node-id="8b7cac16-8738-11f1-8c0f-c2e530dc194e"/>
+              </div>
+              <span className="absolute -top-1 -right-1 w-6 h-6 bg-accent-500 text-white text-xs font-black rounded-full flex items-center justify-center border-2 border-white shadow-pop" data-node-id="8b7ca928-8738-11f1-8c0f-c2e530dc194e">
                 {cartCount}
               </span>
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-xs text-gray-500">共 {cartCount} 份</div>
-              <div className="text-lg font-bold text-red-600">¥{cartTotal.toFixed(2)}</div>
+            <div className="flex-1 min-w-0" data-node-id="8b7c946a-8738-11f1-8c0f-c2e530dc194e">
+              <div className="text-xs text-ink-300" data-node-id="8b7c95a0-8738-11f1-8c0f-c2e530dc194e">共 {cartCount} 份</div>
+              <div className="text-xl font-black gradient-text-primary" data-node-id="8b7ca3b0-8738-11f1-8c0f-c2e530dc194e">¥{cartTotal.toFixed(2)}</div>
             </div>
             <button
               onClick={() => setConfirmOpen(true)}
               disabled={!inWindow}
-              className="px-6 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="anime-btn anime-btn-primary disabled:opacity-50"
               title={!inWindow ? `订餐时段为 ${timeWindow?.window_start?.slice(0, 5)} - ${timeWindow?.window_end?.slice(0, 5)}` : ''}
-            >
+             data-node-id="8b7c950a-8738-11f1-8c0f-c2e530dc194e">
+              <Sparkles className="w-4 h-4"  data-node-id="8b7cb5b2-8738-11f1-8c0f-c2e530dc194e"/>
               提交订单
             </button>
           </div>
@@ -295,13 +321,13 @@ export default function MenuPage() {
         onClose={() => setConfirmOpen(false)}
         onConfirm={handleSubmitOrder}
         loading={submitting}
-      />
+       data-node-id="8b7cb65c-8738-11f1-8c0f-c2e530dc194e"/>
 
       {submitError && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2.5 bg-red-600 text-white rounded-lg shadow-lg text-sm flex items-center gap-2 z-30">
-          <AlertCircle className="w-4 h-4" />
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2.5 bg-error text-white rounded-2xl shadow-pop text-sm font-semibold flex items-center gap-2 z-30 animate-pop" data-node-id="8b7cb800-8738-11f1-8c0f-c2e530dc194e">
+          <span data-node-id="8b7caa40-8738-11f1-8c0f-c2e530dc194e">⚠️</span>
           {submitError}
-          <button onClick={() => setSubmitError('')} className="ml-2 hover:opacity-70">×</button>
+          <button onClick={() => setSubmitError('')} className="ml-2 hover:opacity-70" data-node-id="8b7ca324-8738-11f1-8c0f-c2e530dc194e">×</button>
         </div>
       )}
     </div>

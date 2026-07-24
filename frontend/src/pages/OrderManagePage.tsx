@@ -3,7 +3,7 @@ import { adminListOrders, adminUpdateOrderStatus, getOrderById } from '../lib/ap
 import type { Order, OrderStatus } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { exportOrdersCSV, exportOrdersPDF } from '../lib/export-utils';
-import { Download, Filter, ChevronDown, ChevronUp, FileText, X } from 'lucide-react';
+import { Download, Filter, FileText, X, Sparkles, ClipboardList } from 'lucide-react';
 
 const STATUS_OPTIONS = ['全部', '已提交', '已确认', '已完成', '已取消'];
 
@@ -49,13 +49,8 @@ export default function OrderManagePage() {
     }
   };
 
-  const handleExportCSV = () => {
-    exportOrdersCSV(orders, `订单明细_${dateFilter}.csv`);
-  };
-
-  const handleExportPDF = () => {
-    exportOrdersPDF(orders, `订单明细_${dateFilter}.pdf`);
-  };
+  const handleExportCSV = () => exportOrdersCSV(orders, `订单明细_${dateFilter}.csv`);
+  const handleExportPDF = () => exportOrdersPDF(orders, `订单明细_${dateFilter}.pdf`);
 
   const viewOrder = async (orderId: string) => {
     try {
@@ -78,57 +73,54 @@ export default function OrderManagePage() {
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">订单管理</h1>
-          <p className="text-sm text-gray-500">查看和管理所有用户订单</p>
+          <h1 className="text-2xl font-black gradient-text-primary mb-1 flex items-center gap-2">
+            <ClipboardList className="w-6 h-6 text-primary-500" />
+            订单管理
+          </h1>
+          <p className="text-sm text-ink-300">查看和管理所有用户订单 ✨</p>
         </div>
         <div className="flex gap-2">
-          <button
-            onClick={handleExportCSV}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            <FileText className="w-4 h-4" /> 导出 CSV
+          <button onClick={handleExportCSV} className="anime-btn anime-btn-secondary" style={{ padding: '0.5rem 0.875rem', fontSize: '0.875rem' }}>
+            <FileText className="w-4 h-4" /> CSV
           </button>
-          <button
-            onClick={handleExportPDF}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            <Download className="w-4 h-4" /> 导出 PDF
+          <button onClick={handleExportPDF} className="anime-btn anime-btn-secondary" style={{ padding: '0.5rem 0.875rem', fontSize: '0.875rem' }}>
+            <Download className="w-4 h-4" /> PDF
           </button>
         </div>
       </div>
 
       {/* 筛选 */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 mb-4">
-        <div className="flex items-center gap-2 mb-3 text-sm text-gray-700">
-          <Filter className="w-4 h-4" />
-          <span className="font-medium">筛选条件</span>
+      <div className="anime-card p-5 mb-4 bg-gradient-to-br from-primary-50 via-cream-50 to-accent-50">
+        <div className="flex items-center gap-2 mb-3 text-sm text-ink-500">
+          <Filter className="w-4 h-4 text-primary-500" />
+          <span className="font-bold">筛选条件</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs text-gray-500 mb-1">日期</label>
+            <label className="block text-xs font-bold text-ink-400 mb-1">日期</label>
             <input
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+              className="anime-input"
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-500 mb-1">部门</label>
+            <label className="block text-xs font-bold text-ink-400 mb-1">部门</label>
             <input
               type="text"
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
               placeholder="全部部门"
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+              className="anime-input"
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-500 mb-1">状态</label>
+            <label className="block text-xs font-bold text-ink-400 mb-1">状态</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+              className="anime-input bg-white"
             >
               {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -137,45 +129,53 @@ export default function OrderManagePage() {
       </div>
 
       {error && (
-        <div className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{error}</div>
+        <div className="mb-4 px-4 py-3 rounded-2xl bg-error/10 border border-error/30 text-sm text-error font-semibold flex items-center gap-2">
+          <span>⚠️</span> {error}
+        </div>
       )}
 
       {loading ? (
         <div className="text-center py-20">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="relative w-16 h-16 mx-auto mb-4">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary-300 to-accent-300 opacity-30 animate-pulse" />
+            <div className="absolute inset-0 flex items-center justify-center text-3xl animate-bounce-soft">📋</div>
+          </div>
         </div>
       ) : orders.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
-          <p className="text-gray-500">暂无订单</p>
+        <div className="text-center py-16 anime-card">
+          <div className="text-5xl mb-3 animate-bounce-soft">📦</div>
+          <p className="font-bold text-ink-400">暂无订单</p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div className="anime-card overflow-hidden">
           {/* Desktop table */}
-          <div className="hidden md:block overflow-x-auto">
+          <div className="hidden md:block overflow-x-auto anime-scrollbar">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b border-gray-200">
+              <thead className="bg-gradient-to-r from-cream-50 to-white border-b-2 border-dashed border-cream-300">
                 <tr>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">用户名</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">部门</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">日期</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">金额</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">状态</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-700">操作</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">用户名</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">部门</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">日期</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">金额</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">状态</th>
+                  <th className="text-left px-4 py-3 font-bold text-ink-500">操作</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-cream-200">
                 {orders.map((o) => (
-                  <tr key={o.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-medium text-gray-900">{o.username}</td>
-                    <td className="px-4 py-3 text-gray-600">{o.department}</td>
-                    <td className="px-4 py-3 text-gray-600">{o.date}</td>
-                    <td className="px-4 py-3 text-red-600 font-semibold">¥{Number(o.total_price).toFixed(2)}</td>
+                  <tr key={o.id} className="hover:bg-cream-50 transition-colors">
+                    <td className="px-4 py-3 font-bold text-ink-500">{o.username}</td>
+                    <td className="px-4 py-3 text-ink-300">
+                      <span className="anime-badge bg-cream-100 text-ink-400 border border-cream-300">{o.department}</span>
+                    </td>
+                    <td className="px-4 py-3 text-ink-400">{o.date}</td>
+                    <td className="px-4 py-3 font-black gradient-text-primary">¥{Number(o.total_price).toFixed(2)}</td>
                     <td className="px-4 py-3"><StatusBadge status={o.status} /></td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <button
                           onClick={() => viewOrder(o.id)}
-                          className="px-2 py-1 rounded text-xs font-medium text-blue-600 hover:bg-blue-50"
+                          className="px-2 py-1 rounded-xl text-xs font-bold text-primary-600 bg-primary-50 hover:bg-primary-100"
                         >
                           详情
                         </button>
@@ -183,10 +183,10 @@ export default function OrderManagePage() {
                           <button
                             key={ns}
                             onClick={() => handleUpdateStatus(o.id, ns)}
-                            className={`px-2 py-1 rounded text-xs font-medium ${
-                              ns === '已取消' ? 'text-red-600 hover:bg-red-50' :
-                              ns === '已确认' ? 'text-orange-600 hover:bg-orange-50' :
-                              'text-green-600 hover:bg-green-50'
+                            className={`px-2 py-1 rounded-xl text-xs font-bold ${
+                              ns === '已取消' ? 'text-error bg-error/10 hover:bg-error/20' :
+                              ns === '已确认' ? 'text-primary-600 bg-primary-50 hover:bg-primary-100' :
+                              'text-emerald-700 bg-success/15 hover:bg-success/25'
                             }`}
                           >
                             {ns}
@@ -201,23 +201,23 @@ export default function OrderManagePage() {
           </div>
 
           {/* Mobile cards */}
-          <div className="md:hidden divide-y divide-gray-100">
+          <div className="md:hidden divide-y divide-cream-200">
             {orders.map((o) => (
-              <div key={o.id} className="p-4">
+              <div key={o.id} className="p-4 hover:bg-cream-50 transition-colors">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <div className="font-medium text-gray-900">{o.username}</div>
-                    <div className="text-xs text-gray-500">{o.department} · {o.date}</div>
+                    <div className="font-bold text-ink-500">{o.username}</div>
+                    <div className="text-xs text-ink-300">{o.department} · {o.date}</div>
                   </div>
                   <div className="text-right">
                     <StatusBadge status={o.status} />
-                    <div className="text-sm font-semibold text-red-600 mt-1">¥{Number(o.total_price).toFixed(2)}</div>
+                    <div className="text-sm font-black gradient-text-primary mt-1">¥{Number(o.total_price).toFixed(2)}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     onClick={() => viewOrder(o.id)}
-                    className="px-2 py-1 rounded text-xs font-medium text-blue-600 bg-blue-50"
+                    className="px-2 py-1 rounded-xl text-xs font-bold text-primary-600 bg-primary-50"
                   >
                     详情
                   </button>
@@ -225,10 +225,10 @@ export default function OrderManagePage() {
                     <button
                       key={ns}
                       onClick={() => handleUpdateStatus(o.id, ns)}
-                      className={`px-2 py-1 rounded text-xs font-medium ${
-                        ns === '已取消' ? 'text-red-700 bg-red-50' :
-                        ns === '已确认' ? 'text-orange-700 bg-orange-50' :
-                        'text-green-700 bg-green-50'
+                      className={`px-2 py-1 rounded-xl text-xs font-bold ${
+                        ns === '已取消' ? 'text-error bg-error/10' :
+                        ns === '已确认' ? 'text-primary-600 bg-primary-50' :
+                        'text-emerald-700 bg-success/15'
                       }`}
                     >
                       {ns}
@@ -243,49 +243,54 @@ export default function OrderManagePage() {
 
       {/* 订单详情弹窗 */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-500/30 backdrop-blur-sm animate-pop" role="dialog" aria-modal="true">
+          <div className="bg-cream-50 rounded-3xl shadow-pop max-w-md w-full max-h-[80vh] flex flex-col border-2 border-cream-300 overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-br from-primary-400 to-accent-400 text-white">
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">订单详情</h2>
-                <p className="text-xs text-gray-500">{selectedOrder.date} · {selectedOrder.user_profiles?.username}</p>
+                <h2 className="text-lg font-bold flex items-center gap-2">
+                  <Sparkles className="w-5 h-5" />
+                  订单详情
+                </h2>
+                <p className="text-xs opacity-90">{selectedOrder.date} · {selectedOrder.user_profiles?.username}</p>
               </div>
-              <button onClick={() => setSelectedOrder(null)} className="p-1.5 rounded-md hover:bg-gray-100">
+              <button onClick={() => setSelectedOrder(null)} className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-6 py-4">
-              <div className="flex items-center justify-between mb-3 pb-3 border-b border-gray-100">
-                <span className="text-sm text-gray-600">状态</span>
+            <div className="flex-1 overflow-y-auto px-6 py-4 anime-scrollbar">
+              <div className="flex items-center justify-between mb-3 pb-3 border-b-2 border-dashed border-cream-300">
+                <span className="text-sm font-bold text-ink-400">状态</span>
                 <StatusBadge status={selectedOrder.status} />
               </div>
               <div className="space-y-2 mb-4">
                 {selectedOrder.order_items?.map((item) => (
-                  <div key={item.id} className="flex justify-between text-sm">
-                    <span className="text-gray-900">{item.dish_name_snapshot} × {item.quantity}</span>
-                    <span className="text-gray-600">¥{(item.dish_price_snapshot * item.quantity).toFixed(2)}</span>
+                  <div key={item.id} className="flex justify-between text-sm p-2 rounded-xl bg-white border border-cream-300">
+                    <span className="font-semibold text-ink-500">{item.dish_name_snapshot} × {item.quantity}</span>
+                    <span className="font-bold text-primary-600">¥{(item.dish_price_snapshot * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
-              <div className="flex justify-between font-semibold pt-3 border-t border-gray-200">
-                <span>总计</span>
-                <span className="text-red-600">¥{selectedOrder.total_price.toFixed(2)}</span>
+              <div className="flex justify-between font-black pt-3 border-t-2 border-dashed border-cream-300">
+                <span className="text-ink-500">总计</span>
+                <span className="text-xl gradient-text-primary">¥{selectedOrder.total_price.toFixed(2)}</span>
               </div>
               {selectedOrder.note && (
-                <div className="mt-3 text-sm text-gray-600">备注：{selectedOrder.note}</div>
+                <div className="mt-3 text-sm text-ink-300 flex items-start gap-1">
+                  <span>💬</span> 备注：{selectedOrder.note}
+                </div>
               )}
             </div>
-            <div className="px-6 py-4 border-t border-gray-100 flex gap-2 flex-wrap">
+            <div className="px-6 py-4 border-t-2 border-dashed border-cream-300 bg-white flex gap-2 flex-wrap">
               {getNextStatus(selectedOrder.status).map((ns) => (
                 <button
                   key={ns}
                   onClick={async () => {
                     await handleUpdateStatus(selectedOrder.id, ns);
                   }}
-                  className={`flex-1 py-2 rounded-lg text-sm font-medium ${
-                    ns === '已取消' ? 'bg-red-50 text-red-700 hover:bg-red-100' :
-                    ns === '已确认' ? 'bg-orange-50 text-orange-700 hover:bg-orange-100' :
-                    'bg-green-50 text-green-700 hover:bg-green-100'
+                  className={`flex-1 py-2 rounded-2xl text-sm font-bold ${
+                    ns === '已取消' ? 'bg-error/10 text-error hover:bg-error/20' :
+                    ns === '已确认' ? 'bg-primary-50 text-primary-700 hover:bg-primary-100' :
+                    'bg-success/15 text-emerald-700 hover:bg-success/25'
                   }`}
                 >
                   {ns}

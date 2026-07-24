@@ -128,7 +128,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signOut,
         refreshProfile,
       }}
-    >
+     data-node-id="8b73d67c-8738-11f1-8c0f-c2e530dc194e">
       {children}
     </AuthContext.Provider>
   );

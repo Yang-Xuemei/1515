@@ -1,1 +1,260 @@
 @import "tailwindcss";
+
+@theme {
+  /* ===== 动漫风格色板 (vermilion-festival) ===== */
+  --color-primary-50: #FFF1EB;
+  --color-primary-100: #FFE4D6;
+  --color-primary-200: #FFCBAE;
+  --color-primary-300: #FF9A76;
+  --color-primary-400: #FF8458;
+  --color-primary-500: #FF6B35;
+  --color-primary-600: #E85A2C;
+  --color-primary-700: #C94A20;
+  --color-primary-800: #A03A19;
+  --color-primary-900: #7A2D14;
+
+  --color-secondary-50: #EEFFFE;
+  --color-secondary-100: #D4FFFD;
+  --color-secondary-200: #A8FBF5;
+  --color-secondary-300: #6EEAE0;
+  --color-secondary-400: #4ECDC4;
+  --color-secondary-500: #2FB3AA;
+  --color-secondary-600: #248F88;
+  --color-secondary-700: #1E716C;
+
+  --color-accent-50: #FFF0F7;
+  --color-accent-100: #FFE0EE;
+  --color-accent-200: #FFC1DD;
+  --color-accent-300: #FF93C3;
+  --color-accent-400: #FF69B4;
+  --color-accent-500: #E54B9A;
+
+  --color-cream-50: #FFFBF5;
+  --color-cream-100: #FFF8F0;
+  --color-cream-200: #FFF2E3;
+  --color-cream-300: #FFE4CC;
+
+  --color-ink-50: #F5F1ED;
+  --color-ink-100: #E5DDD5;
+  --color-ink-200: #B8A593;
+  --color-ink-300: #8B6F5E;
+  --color-ink-400: #5C4633;
+  --color-ink-500: #2D1B0E;
+
+  /* 语义色 */
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-error: #FB7185;
+  --color-info: #60A5FA;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* 字体 */
+  --font-heading: "MiSans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Noto Sans SC", "MiSans", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* 阴影 */
+  --shadow-soft: 0 4px 16px rgba(255, 107, 53, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-pop: 0 8px 24px rgba(255, 107, 53, 0.15), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+
+  /* 动效 */
+  --ease-spring: cubic-bezier(0.5, 1.5, 0.5, 1);
+  --ease-anime: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== 全局样式 ===== */
+html, body, #root {
+  height: 100%;
+  background: #FFF8F0;
+  color: #2D1B0E;
+  font-family: "Noto Sans SC", "MiSans", "PingFang SC", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 154, 118, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "MiSans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ===== 自定义工具类 ===== */
+@utility anime-card {
+  background: #FFFFFF;
+  border: 1.5px solid #FFE4CC;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(255, 107, 53, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility anime-card-hover {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.15), 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@utility anime-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: all 200ms cubic-bezier(0.5, 1.5, 0.5, 1);
+  cursor: pointer;
+  user-select: none;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+@utility anime-btn-primary {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8458 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@utility anime-btn-secondary {
+  background: white;
+  color: #FF6B35;
+  border: 1.5px solid #FFE4CC;
+  box-shadow: 0 2px 6px rgba(255, 107, 53, 0.08);
+
+  &:hover {
+    background: #FFF1EB;
+    border-color: #FF9A76;
+  }
+}
+
+@utility anime-input {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1.5px solid #FFE4CC;
+  border-radius: 12px;
+  background: white;
+  font-size: 0.9375rem;
+  color: #2D1B0E;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+
+  &::placeholder {
+    color: #B8A593;
+  }
+
+  &:focus {
+    border-color: #FF6B35;
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+  }
+}
+
+@utility anime-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+/* 动漫风格的滚动条 */
+@utility anime-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #FFF2E3;
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #FF9A76;
+    border-radius: 3px;
+    &:hover {
+      background: #FF6B35;
+    }
+  }
+}
+
+/* 弹跳动画 */
+@keyframes anime-bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes anime-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes anime-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@utility animate-bounce-soft {
+  animation: anime-bounce-soft 2s ease-in-out infinite;
+}
+
+@utility animate-wiggle {
+  animation: anime-wiggle 0.5s ease-in-out;
+}
+
+@utility animate-pop {
+  animation: anime-pop 0.3s cubic-bezier(0.5, 1.5, 0.5, 1);
+}
+
+/* 装饰性渐变文本 */
+@utility gradient-text-primary {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF69B4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gradient-text-warm {
+  background: linear-gradient(135deg, #FF6B35 0%, #E85A2C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
