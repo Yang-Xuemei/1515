@@ -10,8 +10,8 @@ const STATUS_MAP: Record<OrderStatus, { bg: string; text: string; border: string
 export function StatusBadge({ status }: { status: OrderStatus | string }) {
   const style = STATUS_MAP[status as OrderStatus] || STATUS_MAP['已提交'];
   return (
-    <span className={`anime-badge ${style.bg} ${style.text} ${style.border}`} data-node-id="8b7187c8-8738-11f1-8c0f-c2e530dc194e">
-      <span className="text-[10px]" data-node-id="8b7188e0-8738-11f1-8c0f-c2e530dc194e">{style.icon}</span>
+    <span className={`anime-badge ${style.bg} ${style.text} ${style.border}`} data-node-id="b5c98c22-8739-11f1-ab84-c2e530dc194e">
+      <span className="text-[10px]" data-node-id="b5c98e02-8739-11f1-ab84-c2e530dc194e">{style.icon}</span>
       {status}
     </span>
   );

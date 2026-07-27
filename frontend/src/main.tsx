@@ -9,8 +9,8 @@ installErrorLogging()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ErrorBoundary data-node-id="8b6c61c6-8738-11f1-8c0f-c2e530dc194e">
-      <App  data-node-id="8b6c5fd2-8738-11f1-8c0f-c2e530dc194e"/>
+    <ErrorBoundary data-node-id="b5c2b2da-8739-11f1-ab84-c2e530dc194e">
+      <App  data-node-id="b5c2b438-8739-11f1-ab84-c2e530dc194e"/>
     </ErrorBoundary>
   </StrictMode>,
 )

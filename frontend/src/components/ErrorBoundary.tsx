@@ -71,13 +71,13 @@ export class ErrorBoundary extends Component<Props, State> {
           maxWidth: 900,
           margin: '40px auto',
         }}
-       data-node-id="8b6d8812-8738-11f1-8c0f-c2e530dc194e">
-        <h1 style={{ fontSize: 18, marginBottom: 8, color: '#b91c1c' }} data-node-id="8b6d8948-8738-11f1-8c0f-c2e530dc194e">
+       data-node-id="b5c46af8-8739-11f1-ab84-c2e530dc194e">
+        <h1 style={{ fontSize: 18, marginBottom: 8, color: '#b91c1c' }} data-node-id="b5c46c6a-8739-11f1-ab84-c2e530dc194e">
           应用出错了 / Something went wrong
         </h1>
-        <p style={{ margin: '0 0 12px', color: '#6b7280', fontSize: 13 }} data-node-id="8b6d8a10-8738-11f1-8c0f-c2e530dc194e">
+        <p style={{ margin: '0 0 12px', color: '#6b7280', fontSize: 13 }} data-node-id="b5c46de6-8739-11f1-ab84-c2e530dc194e">
           复制下面的错误信息，粘贴到对话里，我来帮你修复。
-          <br  data-node-id="8b6d8b82-8738-11f1-8c0f-c2e530dc194e"/>
+          <br  data-node-id="b5c46e7c-8739-11f1-ab84-c2e530dc194e"/>
           Copy the error below and paste it into the chat to get it fixed.
         </p>
         <button
@@ -93,7 +93,7 @@ export class ErrorBoundary extends Component<Props, State> {
             background: copied ? '#16a34a' : '#111827',
             color: '#ffffff',
           }}
-         data-node-id="8b6d8aba-8738-11f1-8c0f-c2e530dc194e">
+         data-node-id="b5c46d32-8739-11f1-ab84-c2e530dc194e">
           {copied ? '已复制 / Copied' : '复制错误信息 / Copy error'}
         </button>
         <pre
@@ -109,7 +109,7 @@ export class ErrorBoundary extends Component<Props, State> {
             maxHeight: 400,
             overflow: 'auto',
           }}
-         data-node-id="8b6d8c90-8738-11f1-8c0f-c2e530dc194e">
+         data-node-id="b5c46f12-8739-11f1-ab84-c2e530dc194e">
           {this.buildReport()}
         </pre>
       </div>
